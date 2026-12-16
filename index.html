@@ -4157,15 +4157,15 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
           <div class="workspace-column ${activeTab === 'room' ? 'mobile-hidden' : ''}">
             <nav class="desktop-tabs" aria-label="主功能分頁">
               <button type="button" class="tab-btn ${workspaceTab === 'quiz' ? 'active' : ''}" data-action="go-tab" data-tab="quiz">📖 測驗特訓</button>
+              <button type="button" class="tab-btn ${workspaceTab === 'clinic' ? 'active' : ''}" data-action="go-tab" data-tab="clinic">
+                🩹 錯題本
+                ${state.mistakes.length > 0 ? `<span class="tab-badge">${state.mistakes.length}</span>` : ''}
+              </button>
               <button type="button" class="tab-btn ${workspaceTab === 'vocab' ? 'active' : ''}" data-action="go-tab" data-tab="vocab">
                 ⭐ 單字本
                 ${state.savedVocab.length > 0 ? `<span class="tab-badge" style="background:var(--accent-gold-dark)">${state.savedVocab.length}</span>` : ''}
               </button>
               <button type="button" class="tab-btn ${workspaceTab === 'shop' ? 'active' : ''}" data-action="go-tab" data-tab="shop">🛍️ 商店</button>
-              <button type="button" class="tab-btn ${workspaceTab === 'clinic' ? 'active' : ''}" data-action="go-tab" data-tab="clinic">
-                🩹 錯題本
-                ${state.mistakes.length > 0 ? `<span class="tab-badge">${state.mistakes.length}</span>` : ''}
-              </button>
               <button type="button" class="tab-btn ${workspaceTab === 'data' ? 'active' : ''}" data-action="go-tab" data-tab="data">☁ 匯入與雲端備份</button>
             </nav>
             ${workspaceHtml}
@@ -4175,15 +4175,15 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
         <nav class="mobile-bottom-nav" aria-label="行動版底部導覽">
           <button type="button" class="mobile-nav-btn ${activeTab === 'room' ? 'active' : ''}" data-action="go-tab" data-tab="room"><span>🏠</span><span>小屋</span></button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'quiz' ? 'active' : ''}" data-action="go-tab" data-tab="quiz"><span>📖</span><span>測驗</span></button>
+          <button type="button" class="mobile-nav-btn ${activeTab === 'clinic' ? 'active' : ''}" data-action="go-tab" data-tab="clinic">
+            <span>🩹</span><span>錯題</span>
+            ${state.mistakes.length > 0 ? `<span class="mobile-nav-badge">${state.mistakes.length}</span>` : ''}
+          </button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'vocab' ? 'active' : ''}" data-action="go-tab" data-tab="vocab">
             <span>⭐</span><span>單字</span>
             ${state.savedVocab.length > 0 ? `<span class="mobile-nav-badge" style="background:var(--accent-gold-dark)">${state.savedVocab.length}</span>` : ''}
           </button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'shop' ? 'active' : ''}" data-action="go-tab" data-tab="shop"><span>🛍️</span><span>商店</span></button>
-          <button type="button" class="mobile-nav-btn ${activeTab === 'clinic' ? 'active' : ''}" data-action="go-tab" data-tab="clinic">
-            <span>🩹</span><span>錯題</span>
-            ${state.mistakes.length > 0 ? `<span class="mobile-nav-badge">${state.mistakes.length}</span>` : ''}
-          </button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'data' ? 'active' : ''}" data-action="go-tab" data-tab="data"><span>☁</span><span>備份</span></button>
         </nav>
       </div>`;
