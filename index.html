@@ -1386,7 +1386,7 @@ button {
 
   .mobile-bottom-nav {
     display: grid;
-    grid-template-columns: repeat(5, 1fr);
+    grid-template-columns: repeat(6, 1fr);
     position: fixed;
     left: 0;
     right: 0;
@@ -1409,7 +1409,7 @@ button {
     border-radius: 12px;
     border: 2px solid transparent;
     background: transparent;
-    font-size: 0.72rem;
+    font-size: 0.68rem;
     font-weight: 700;
     color: var(--ink-soft);
     position: relative;
@@ -1494,6 +1494,188 @@ button {
     align-self: flex-end;
   }
 }
+
+/* Wordbook & Quiz Bookmarking */
+.option-btn.lookup-enabled {
+  cursor: pointer;
+}
+
+.option-btn.correct.lookup-enabled:hover {
+  background: #CCE8D0;
+}
+
+.option-btn.wrong.lookup-enabled:hover {
+  background: #F7CACA;
+}
+
+.option-lookup-hint {
+  margin-left: auto;
+  font-size: 0.76rem;
+  opacity: 0.72;
+  flex-shrink: 0;
+}
+
+.vocab-chip-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 8px;
+}
+
+.vocab-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  padding: 4px 10px;
+  border-radius: 999px;
+  border: 1.5px solid var(--border-sketch);
+  background: #FFFDF8;
+  font-family: var(--font-en);
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: var(--ink);
+  transition: all 0.12s ease;
+}
+
+.vocab-chip:hover {
+  background: #F6CB77;
+  transform: translateY(-1px);
+}
+
+.vocab-chip.saved {
+  background: #FDE5DB;
+  border-color: var(--accent-peach-dark);
+  color: #7D3620;
+}
+
+.vocab-toolbar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  margin-bottom: 14px;
+}
+
+.vocab-search-input {
+  flex: 1;
+  min-width: 190px;
+  padding: 8px 12px;
+  border-radius: 12px;
+  border: 2px solid var(--border-sketch);
+  background: var(--bg-card);
+  font-size: 0.9rem;
+}
+
+.vocab-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.vocab-card {
+  padding: 13px 15px;
+  border-radius: 16px;
+  border: 2px solid var(--border-sketch);
+  background: var(--bg-card);
+  box-shadow: 0 3px 0 var(--shadow-paper);
+}
+
+.vocab-card.mastered {
+  background: #F5FAF5;
+  border-color: var(--accent-sage-dark);
+}
+
+.vocab-card-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+  flex-wrap: wrap;
+  margin-bottom: 6px;
+}
+
+.vocab-word-en {
+  font-family: var(--font-en);
+  font-size: 1.08rem;
+  font-weight: 700;
+  color: var(--ink);
+}
+
+.vocab-meaning {
+  margin: 4px 0 6px;
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #2F5735;
+  line-height: 1.45;
+}
+
+.vocab-meaning.masked {
+  display: inline-block;
+  padding: 4px 12px;
+  border-radius: 10px;
+  border: 1.5px dashed var(--border-sketch);
+  background: var(--bg-cream);
+  color: var(--ink-soft);
+  cursor: pointer;
+  user-select: none;
+}
+
+.vocab-example {
+  margin-top: 6px;
+  padding: 8px 10px;
+  border-radius: 10px;
+  background: var(--bg-cream);
+  border: 1.5px solid var(--border-light);
+  font-size: 0.82rem;
+  line-height: 1.5;
+  color: var(--ink-soft);
+}
+
+.flashcard-stage {
+  max-width: 560px;
+  margin: 0 auto;
+}
+
+.flashcard-box {
+  min-height: 230px;
+  padding: 26px 20px;
+  border-radius: 22px;
+  border: 2.5px solid var(--border-sketch);
+  background: linear-gradient(180deg, #FFFDF8 0%, #FFF7E9 100%);
+  box-shadow: 0 5px 0 var(--shadow-paper);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  gap: 12px;
+  margin: 14px 0;
+}
+
+.flashcard-word {
+  margin: 0;
+  font-family: var(--font-en);
+  font-size: 1.75rem;
+  font-weight: 700;
+  color: var(--ink);
+  word-break: break-word;
+}
+
+.flashcard-meaning {
+  margin: 0;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: #2F5735;
+  line-height: 1.5;
+}
+
+.flashcard-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
     </style>
   </head>
   <body>
@@ -1515,7 +1697,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-app-compat.js"></script>
     <script src="https://www.gstatic.com/firebasejs/10.14.1/firebase-firestore-compat.js"></script>
 
-    <!-- 完整互動遊戲邏輯（含自訂題庫去重上傳匯入與自訂同步代碼） -->
+    <!-- 完整互動遊戲邏輯（含單字本收藏複習、去重題庫匯入與自訂同步代碼） -->
     <script>
 (function () {
   'use strict';
@@ -1814,6 +1996,10 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
   }
 
   // ==================== Storage & Cloud ====================
+  function normalizeVocabId(term) {
+    return String(term || '').trim().toLowerCase().replace(/\s+/g, ' ');
+  }
+
   function createInitialState() {
     const today = getTodayDateStr();
     return {
@@ -1844,6 +2030,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
       mistakes: [],
       practicedIds: [],
       customQuestions: [],
+      savedVocab: [],
       stats: { totalAnswered: 0, totalCorrect: 0, bestCombo: 0, healedCount: 0 },
     };
   }
@@ -1864,6 +2051,29 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
             addedAt: Number(m.addedAt) || Date.now(),
           }))
       : [];
+
+    const vocabMap = new Map();
+    if (Array.isArray(raw.savedVocab)) {
+      raw.savedVocab.forEach((v) => {
+        if (!v || !v.word) return;
+        const word = String(v.word).trim();
+        if (!word) return;
+        const id = normalizeVocabId(v.id || word);
+        if (!id || vocabMap.has(id)) return;
+        vocabMap.set(id, {
+          id,
+          word,
+          meaning: String(v.meaning || '').trim(),
+          isPhrase: Boolean(v.isPhrase || word.includes(' ')),
+          exampleEn: String(v.exampleEn || '').trim(),
+          exampleZh: String(v.exampleZh || '').trim(),
+          mastered: Boolean(v.mastered),
+          reviewCount: Math.max(0, Number(v.reviewCount) || 0),
+          addedAt: Number(v.addedAt) || Date.now(),
+          lastReviewedAt: Number(v.lastReviewedAt) || 0,
+        });
+      });
+    }
 
     return {
       ...base,
@@ -1887,6 +2097,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
       mistakes,
       practicedIds: Array.isArray(raw.practicedIds) ? Array.from(new Set(raw.practicedIds.map(String))) : [],
       customQuestions: Array.isArray(raw.customQuestions) ? raw.customQuestions : [],
+      savedVocab: Array.from(vocabMap.values()),
       stats: { ...base.stats, ...(raw.stats && typeof raw.stats === 'object' ? raw.stats : {}) },
     };
   }
@@ -1942,6 +2153,26 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
     [...local.customQuestions, ...cloud.customQuestions].forEach((q) => {
       if (q && q.id) customMap.set(q.id, q);
     });
+    const vocabMap = new Map();
+    [...local.savedVocab, ...cloud.savedVocab].forEach((v) => {
+      if (!v || !v.id) return;
+      const prev = vocabMap.get(v.id);
+      if (!prev) {
+        vocabMap.set(v.id, v);
+        return;
+      }
+      const vScore = Math.max(v.lastReviewedAt || 0, v.addedAt || 0);
+      const pScore = Math.max(prev.lastReviewedAt || 0, prev.addedAt || 0);
+      const newer = vScore >= pScore ? v : prev;
+      const older = vScore >= pScore ? prev : v;
+      vocabMap.set(v.id, {
+        ...newer,
+        meaning: newer.meaning || older.meaning || '',
+        exampleEn: newer.exampleEn || older.exampleEn || '',
+        exampleZh: newer.exampleZh || older.exampleZh || '',
+        reviewCount: Math.max(newer.reviewCount || 0, older.reviewCount || 0),
+      });
+    });
     return normalizeState({
       ...primary,
       ownedToys: Array.from(new Set([...local.ownedToys, ...cloud.ownedToys])),
@@ -1949,6 +2180,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
       placedFurniture: Array.from(new Set([...local.placedFurniture, ...cloud.placedFurniture])),
       practicedIds: Array.from(new Set([...local.practicedIds, ...cloud.practicedIds])),
       customQuestions: Array.from(customMap.values()),
+      savedVocab: Array.from(vocabMap.values()),
       updatedAt: Math.max(local.updatedAt || 0, cloud.updatedAt || 0, Date.now()),
     });
   }
@@ -2374,6 +2606,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
 
   function renderLookupCardHtml(lookup) {
     if (!lookup) return '';
+    const saved = isVocabSaved(lookup.text);
     return `
       <div class="lookup-card">
         <div class="lookup-card-main">
@@ -2386,6 +2619,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
           <p class="lookup-zh">${escapeHtml(lookup.meaning)}</p>
         </div>
         <div style="display:flex;align-items:center;gap:6px;flex-shrink:0">
+          <button type="button" class="sketch-btn sketch-btn-sm ${saved ? 'sketch-btn-peach' : ''}" data-action="toggle-save-lookup" title="${saved ? '已收藏，點擊可從單字本移除' : '收藏到單字本'}">${saved ? '★ 已收藏' : '☆ 收藏'}</button>
           <button type="button" class="sketch-btn sketch-btn-sm sketch-btn-gold" data-action="speak-lookup" title="朗讀此單字或片語">🔊</button>
           <button type="button" class="sketch-btn sketch-btn-sm" data-action="close-lookup" title="關閉翻譯卡片" style="padding:4px 8px">✕</button>
         </div>
@@ -2576,6 +2810,15 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
   let importFeedback = null;
   let backupFeedback = null;
 
+  let vocabFilter = 'all';
+  let vocabSearchQuery = '';
+  let vocabHideMeaning = false;
+  const vocabRevealedIds = new Set();
+  let vocabShowAddForm = false;
+  let vocabAddEn = '';
+  let vocabAddZh = '';
+  let vocabReviewSession = null;
+
   let fbDb = null;
   let syncCode = loadSavedSyncCode();
   let syncDocId = '';
@@ -2637,6 +2880,99 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
       errors,
       skippedDuplicates,
     };
+  }
+
+  function isVocabSaved(term) {
+    const id = normalizeVocabId(term);
+    return Boolean(id && state.savedVocab.some((v) => v.id === id));
+  }
+
+  function updateSavedVocabMeaning(term, newMeaning) {
+    const id = normalizeVocabId(term);
+    const cleanMeaning = String(newMeaning || '').trim();
+    if (!id || !cleanMeaning) return;
+    let changed = false;
+    const nextVocab = state.savedVocab.map((v) => {
+      if (v.id === id && (!v.meaning || v.meaning.includes('查詢') || v.meaning.includes('未收錄') || v.meaning.includes('請參考'))) {
+        changed = true;
+        return { ...v, meaning: cleanMeaning };
+      }
+      return v;
+    });
+    if (changed) {
+      commitState({ ...state, savedVocab: nextVocab, updatedAt: Date.now() });
+    }
+  }
+
+  function getCurrentQuestionContext() {
+    if (!quizSession) return { exampleEn: '', exampleZh: '' };
+    const q = quizSession.questions[quizSession.index];
+    if (!q) return { exampleEn: '', exampleZh: '' };
+    const ans = q.options && typeof q.answer === 'number' ? q.options[q.answer] : '';
+    const exampleEn = ans
+      ? String(q.question || '').replace(/_{3,}/g, ans)
+      : String(q.question || '');
+    const exampleZh = quizSession.isAnswered ? extractQuestionTranslation(q) : '';
+    return { exampleEn, exampleZh };
+  }
+
+  function toggleSaveVocab({ word, meaning, isPhrase, exampleEn = '', exampleZh = '' }) {
+    const cleanWord = String(word || '').trim();
+    const id = normalizeVocabId(cleanWord);
+    if (!id) return;
+    const exists = state.savedVocab.some((v) => v.id === id);
+    if (exists) {
+      const next = state.savedVocab.filter((v) => v.id !== id);
+      commitState({ ...state, savedVocab: next, updatedAt: Date.now() });
+      showToast(`已從單字本移除「${cleanWord}」`);
+      return;
+    }
+    const cleanMeaning = String(meaning || '').trim();
+    const safeMeaning =
+      cleanMeaning && !cleanMeaning.includes('離線詞典未收錄') && !cleanMeaning.includes('請參考')
+        ? cleanMeaning
+        : '';
+    const entry = {
+      id,
+      word: cleanWord,
+      meaning: safeMeaning || '（尚待補充中文解釋）',
+      isPhrase: Boolean(isPhrase || cleanWord.includes(' ')),
+      exampleEn: String(exampleEn || '').trim(),
+      exampleZh: String(exampleZh || '').trim(),
+      mastered: false,
+      reviewCount: 0,
+      addedAt: Date.now(),
+      lastReviewedAt: 0,
+    };
+    const next = [entry, ...state.savedVocab];
+    commitState({ ...state, savedVocab: next, updatedAt: Date.now() });
+    showToast(`⭐ 已收藏「${cleanWord}」到單字本！`);
+  }
+
+  function extractKeyVocabChips(keyVocab) {
+    const chips = [];
+    const seen = new Set();
+    if (!keyVocab) return chips;
+    const segments = String(keyVocab).split(/[；;]+/);
+    for (const seg of segments) {
+      const trimmed = seg.trim();
+      if (!trimmed) continue;
+      const match = trimmed.match(/^([A-Za-z][A-Za-z0-9'’\-\s/]*?)(?=\s*\(|\s*[\u4e00-\u9fff]|$)/);
+      if (!match) continue;
+      const rawTerm = match[1].trim().replace(/\s+/g, ' ');
+      if (!rawTerm || rawTerm.includes('+') || rawTerm.includes('...')) continue;
+      const meaningPart = trimmed.slice(match[0].length).trim();
+      if (!meaningPart) continue;
+      const id = normalizeVocabId(rawTerm);
+      if (!id || seen.has(id)) continue;
+      seen.add(id);
+      chips.push({
+        term: rawTerm,
+        meaning: meaningPart,
+        isPhrase: rawTerm.includes(' '),
+      });
+    }
+    return chips;
   }
 
   function getMergedQuestions() {
@@ -3346,7 +3682,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
             <p class="question-sentence">${sentenceHtml}</p>
             <button type="button" class="sketch-btn sketch-btn-sm" data-action="speak-question" title="朗讀英文題目" style="flex-shrink:0">🔊</button>
           </div>
-          <p class="question-tip">💡 點擊句子中的任意單字（虛線標記為常見片語）可即時查看中文翻譯與發音</p>
+          <p class="question-tip">💡 點擊句子中的任意單字（虛線為常見片語）或作答後的選項，可查看翻譯、發音並按「☆ 收藏」存進單字本</p>
           <div id="word-lookup-slot">${renderLookupCardHtml(s.activeLookup)}</div>
         </div>
 
@@ -3357,9 +3693,10 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
               if (idx === q.answer) cls = 'correct';
               else if (idx === s.selectedOption) cls = 'wrong';
             }
-            return `<button type="button" class="option-btn ${cls}" ${s.isAnswered ? 'disabled' : ''} data-action="answer-opt" data-idx="${idx}">
+            return `<button type="button" class="option-btn ${cls} ${s.isAnswered ? 'lookup-enabled' : ''}" data-action="${s.isAnswered ? 'lookup-option' : 'answer-opt'}" data-idx="${idx}" ${s.isAnswered ? 'title="點擊查看此選項單字翻譯與收藏"' : ''}>
               <span class="option-letter">${OPTION_LETTERS[idx]}</span>
               <span>${escapeHtml(opt)}</span>
+              ${s.isAnswered ? '<span class="option-lookup-hint">🔍</span>' : ''}
             </button>`;
           }).join('')}
         </div>
@@ -3375,7 +3712,19 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
             </h3>
             ${fullTranslation ? `<div class="translation-box"><strong>📝 整句中文翻譯：</strong><span>${escapeHtml(fullTranslation)}</span></div>` : ''}
             <p class="explanation-text">${escapeHtml(q.explanation)}</p>
-            ${q.keyVocab ? `<div class="vocab-box"><strong>✨ 核心單字與搭配：</strong><span>${escapeHtml(q.keyVocab)}</span></div>` : ''}
+            ${q.keyVocab ? (() => {
+              const chips = extractKeyVocabChips(q.keyVocab);
+              return `<div class="vocab-box">
+                <div><strong>✨ 核心單字與搭配：</strong><span>${escapeHtml(q.keyVocab)}</span></div>
+                ${chips.length > 0 ? `
+                  <div class="vocab-chip-list">
+                    ${chips.map((c) => {
+                      const saved = isVocabSaved(c.term);
+                      return `<button type="button" class="vocab-chip ${saved ? 'saved' : ''}" data-action="toggle-save-keyvocab" data-term="${escapeHtml(c.term)}" data-meaning="${escapeHtml(c.meaning)}" data-is-phrase="${c.isPhrase ? '1' : '0'}" title="${saved ? '點擊從單字本移除' : '點擊收藏到單字本'}">${saved ? '★' : '☆'} ${escapeHtml(c.term)}</button>`;
+                    }).join('')}
+                  </div>` : ''}
+              </div>`;
+            })() : ''}
             <div style="display:flex;justify-content:flex-end;margin-top:12px">
               <button type="button" class="sketch-btn sketch-btn-gold" data-action="next-question">
                 ${s.index + 1 >= s.questions.length ? '查看本回合結算 →' : '下一題 →'}
@@ -3495,6 +3844,198 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
       </section>`;
   }
 
+  function getFilteredVocabList() {
+    const q = String(vocabSearchQuery || '').trim().toLowerCase();
+    return state.savedVocab
+      .filter((v) => {
+        if (vocabFilter === 'unmastered' && v.mastered) return false;
+        if (vocabFilter === 'mastered' && !v.mastered) return false;
+        if (!q) return true;
+        return (
+          v.word.toLowerCase().includes(q) ||
+          v.meaning.toLowerCase().includes(q) ||
+          (v.exampleEn && v.exampleEn.toLowerCase().includes(q))
+        );
+      })
+      .sort((a, b) => (b.addedAt || 0) - (a.addedAt || 0));
+  }
+
+  function renderVocabListHtml() {
+    const list = getFilteredVocabList();
+    if (state.savedVocab.length === 0) {
+      return `
+        <div class="sketch-card-soft" style="padding:26px;text-align:center">
+          <div style="width:120px;margin:0 auto 6px">${renderMalteseSvg('happy', state.equippedAccessories)}</div>
+          <h3 style="margin:6px 0;font-family:var(--font-display)">⭐ 單字本目前還是空的喔！</h3>
+          <p style="margin:0;color:var(--ink-soft);font-size:0.9rem">做題目時點擊句子裡的單字、作答後的選項，或解析下方核心單字標籤，按「☆ 收藏」就能收進來複習！</p>
+        </div>`;
+    }
+    if (list.length === 0) {
+      return '<div class="sketch-card-soft" style="padding:20px;text-align:center;color:var(--ink-soft)">找不到符合搜尋條件或篩選狀態的單字。</div>';
+    }
+    return `
+      <div class="vocab-list">
+        ${list.map((v) => {
+          const isMasked = vocabHideMeaning && !vocabRevealedIds.has(v.id);
+          return `
+            <article class="vocab-card ${v.mastered ? 'mastered' : ''}">
+              <div class="vocab-card-head">
+                <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap">
+                  <span class="sketch-pill" style="background:${v.isPhrase ? '#F6CB77' : '#E3F1E5'};color:${v.isPhrase ? '#4A331E' : '#24472A'};font-size:0.72rem;padding:1px 8px">
+                    ${v.isPhrase ? '片語' : '單字'}
+                  </span>
+                  <span class="vocab-word-en">${escapeHtml(v.word)}</span>
+                  <button type="button" class="sketch-btn sketch-btn-sm sketch-btn-gold" data-action="speak-vocab" data-id="${escapeHtml(v.id)}" title="發音朗讀" style="padding:3px 8px">🔊</button>
+                  ${v.mastered ? '<span class="sketch-pill" style="background:#D8EEDB;color:#24472A;font-size:0.72rem">✔ 已熟記</span>' : '<span class="sketch-pill" style="background:#FFF1E3;color:#8A4B18;font-size:0.72rem">待複習</span>'}
+                </div>
+                <div style="display:flex;align-items:center;gap:6px">
+                  <button type="button" class="sketch-btn sketch-btn-sm ${v.mastered ? '' : 'sketch-btn-sage'}" data-action="toggle-vocab-mastered" data-id="${escapeHtml(v.id)}">${v.mastered ? '↩ 設回待複習' : '✅ 標記熟記'}</button>
+                  <button type="button" class="sketch-btn sketch-btn-sm sketch-btn-berry" data-action="delete-vocab" data-id="${escapeHtml(v.id)}" title="從單字本移除">🗑</button>
+                </div>
+              </div>
+              ${isMasked
+                ? `<div class="vocab-meaning masked" role="button" tabindex="0" data-action="reveal-vocab-item" data-id="${escapeHtml(v.id)}">👀 點擊偷看中文解釋</div>`
+                : `<p class="vocab-meaning">${escapeHtml(v.meaning)}</p>`}
+              ${v.exampleEn ? `
+                <div class="vocab-example">
+                  <div style="display:flex;align-items:flex-start;justify-content:space-between;gap:8px">
+                    <span><strong>例句：</strong>${escapeHtml(v.exampleEn)}</span>
+                    <button type="button" class="sketch-btn sketch-btn-sm" data-action="speak-vocab-example" data-id="${escapeHtml(v.id)}" title="朗讀例句" style="padding:2px 7px;flex-shrink:0">🔊</button>
+                  </div>
+                  ${v.exampleZh && !isMasked ? `<div style="margin-top:3px">${escapeHtml(v.exampleZh)}</div>` : ''}
+                </div>` : ''}
+            </article>`;
+        }).join('')}
+      </div>`;
+  }
+
+  function renderVocabReview() {
+    const r = vocabReviewSession;
+    if (r.finished) {
+      return `
+        <section class="sketch-card panel-card">
+          <div style="text-align:center;max-width:520px;margin:0 auto">
+            <div style="width:150px;margin:0 auto 6px">${renderMalteseSvg('cheering', state.equippedAccessories)}</div>
+            <h2 class="section-title" style="justify-content:center;font-size:1.4rem">🎉 單字翻卡複習完成！</h2>
+            <p class="section-desc">太棒了！每一次複習都讓多益單字記憶更深刻，小白也跟著一起變聰明了汪！</p>
+            <div class="summary-grid">
+              <div class="summary-stat"><div class="summary-stat-val">${r.knownCount}/${r.deck.length}</div><div class="summary-stat-label">本輪熟記單字</div></div>
+              <div class="summary-stat"><div class="summary-stat-val" style="color:#B87615">+${r.earnedCoins}</div><div class="summary-stat-label">獲得金幣</div></div>
+              <div class="summary-stat"><div class="summary-stat-val" style="color:#5B8C63">+${r.earnedXp}</div><div class="summary-stat-label">獲得經驗值</div></div>
+              <div class="summary-stat"><div class="summary-stat-val" style="color:#D4642A">+${r.knownCount * 2}</div><div class="summary-stat-label">小白心情</div></div>
+            </div>
+            <div style="display:flex;justify-content:center;gap:10px;flex-wrap:wrap">
+              <button type="button" class="sketch-btn sketch-btn-gold" data-action="start-vocab-review">🔄 再複習一輪</button>
+              <button type="button" class="sketch-btn" data-action="exit-vocab-review">返回單字本列表</button>
+            </div>
+          </div>
+        </section>`;
+    }
+
+    const card = r.deck[r.index];
+    if (!card) {
+      vocabReviewSession = null;
+      return renderVocabBook();
+    }
+
+    return `
+      <section class="sketch-card panel-card">
+        <div class="quiz-header-bar">
+          <div style="display:flex;align-items:center;gap:10px">
+            <button type="button" class="sketch-btn sketch-btn-sm" data-action="exit-vocab-review">← 返回單字本</button>
+            <div>
+              <div style="font-weight:700;font-size:0.95rem">🃏 單字本翻卡複習</div>
+              <div style="font-size:0.78rem;color:var(--ink-soft)">第 ${r.index + 1} / ${r.deck.length} 張 · 熟記每張可獲得 +5 金幣、+4 XP</div>
+            </div>
+          </div>
+          <span class="sketch-pill" style="background:var(--bg-gold-soft)">+${r.earnedCoins} 金幣</span>
+        </div>
+
+        <div class="flashcard-stage">
+          <div class="flashcard-box">
+            <span class="sketch-pill" style="background:${card.isPhrase ? '#F6CB77' : '#E3F1E5'};color:${card.isPhrase ? '#4A331E' : '#24472A'};font-size:0.74rem">
+              ${card.isPhrase ? '片語' : '單字'}${card.mastered ? ' · 曾熟記' : ' · 待複習'}
+            </span>
+            <h3 class="flashcard-word">${escapeHtml(card.word)}</h3>
+            <button type="button" class="sketch-btn sketch-btn-sm sketch-btn-gold" data-action="speak-review-word">🔊 聽發音</button>
+
+            ${r.flipped ? `
+              <div style="width:100%;border-top:2px dashed var(--border-light);padding-top:12px;margin-top:4px">
+                <p class="flashcard-meaning">${escapeHtml(card.meaning)}</p>
+                ${card.exampleEn ? `
+                  <div class="vocab-example" style="text-align:left;margin-top:10px">
+                    <div><strong>例句：</strong>${escapeHtml(card.exampleEn)}</div>
+                    ${card.exampleZh ? `<div style="margin-top:4px">${escapeHtml(card.exampleZh)}</div>` : ''}
+                  </div>` : ''}
+              </div>
+            ` : `
+              ${card.exampleEn ? `<p style="margin:4px 0 0;font-size:0.86rem;color:var(--ink-soft);line-height:1.5">${escapeHtml(card.exampleEn)}</p>` : ''}
+              <p style="margin:6px 0 0;font-size:0.82rem;color:var(--ink-muted)">想一想中文意思後，點擊下方按鈕翻面確認</p>
+            `}
+          </div>
+
+          <div class="flashcard-actions">
+            ${!r.flipped
+              ? '<button type="button" class="sketch-btn sketch-btn-gold" data-action="flip-vocab-card">👀 翻面看中文解釋</button>'
+              : `
+                <button type="button" class="sketch-btn sketch-btn-peach" data-action="rate-vocab-card" data-result="again">😅 還不熟（留待複習）</button>
+                <button type="button" class="sketch-btn sketch-btn-sage" data-action="rate-vocab-card" data-result="known">🌟 記起來了！（+5 金幣）</button>
+              `}
+          </div>
+        </div>
+      </section>`;
+  }
+
+  function renderVocabBook() {
+    if (vocabReviewSession) {
+      return renderVocabReview();
+    }
+    const total = state.savedVocab.length;
+    const masteredCount = state.savedVocab.filter((v) => v.mastered).length;
+    const unmasteredCount = total - masteredCount;
+
+    return `
+      <section class="sketch-card panel-card">
+        <div class="section-header">
+          <div>
+            <h2 class="section-title">⭐ 我的多益單字本</h2>
+            <p class="section-desc">收藏不熟的單字與片語，支援遮蔽中文自我測驗與翻卡複習，並會透過同步代碼自動跨裝置保存！</p>
+          </div>
+          <div style="display:flex;gap:8px;flex-wrap:wrap">
+            <button type="button" class="sketch-btn sketch-btn-gold" ${total === 0 ? 'disabled' : ''} data-action="start-vocab-review">🃏 開始翻卡複習${unmasteredCount > 0 ? `（${unmasteredCount} 題待複習）` : ''}</button>
+          </div>
+        </div>
+
+        <div class="vocab-toolbar">
+          <div style="display:flex;gap:6px;flex-wrap:wrap">
+            <button type="button" class="sketch-btn sketch-btn-sm ${vocabFilter === 'all' ? 'sketch-btn-gold' : ''}" data-action="set-vocab-filter" data-filter="all">全部 (${total})</button>
+            <button type="button" class="sketch-btn sketch-btn-sm ${vocabFilter === 'unmastered' ? 'sketch-btn-peach' : ''}" data-action="set-vocab-filter" data-filter="unmastered">待複習 (${unmasteredCount})</button>
+            <button type="button" class="sketch-btn sketch-btn-sm ${vocabFilter === 'mastered' ? 'sketch-btn-sage' : ''}" data-action="set-vocab-filter" data-filter="mastered">已熟記 (${masteredCount})</button>
+          </div>
+          <div style="display:flex;gap:6px;flex-wrap:wrap;align-items:center">
+            <button type="button" class="sketch-btn sketch-btn-sm" data-action="toggle-vocab-mask">${vocabHideMeaning ? '👁 顯示中文' : '🙈 遮蔽中文'}</button>
+            <button type="button" class="sketch-btn sketch-btn-sm" data-action="toggle-vocab-add-form">${vocabShowAddForm ? '收起新增' : '＋ 手動新增'}</button>
+          </div>
+        </div>
+
+        ${vocabShowAddForm ? `
+          <div class="sketch-card-soft" style="padding:12px;margin-bottom:14px">
+            <div style="font-weight:700;font-size:0.88rem;margin-bottom:8px">手動新增單字或片語</div>
+            <div style="display:flex;flex-wrap:wrap;gap:8px;align-items:center">
+              <input type="text" id="vocab-add-en" class="vocab-search-input" value="${escapeHtml(vocabAddEn)}" placeholder="英文單字或片語（例：reimburse）" style="min-width:160px"/>
+              <input type="text" id="vocab-add-zh" class="vocab-search-input" value="${escapeHtml(vocabAddZh)}" placeholder="中文解釋（留白將自動查詞典）" style="min-width:180px"/>
+              <button type="button" class="sketch-btn sketch-btn-sm sketch-btn-sage" data-action="add-manual-vocab">加入單字本</button>
+            </div>
+          </div>` : ''}
+
+        ${total > 0 ? `
+          <div style="margin-bottom:12px">
+            <input type="search" id="vocab-search-input" class="vocab-search-input" style="width:100%" value="${escapeHtml(vocabSearchQuery)}" placeholder="🔍 搜尋單字、中文解釋或例句..." />
+          </div>` : ''}
+
+        <div id="vocab-list-container">${renderVocabListHtml()}</div>
+      </section>`;
+  }
   function renderDataCenter() {
     return `
       <div class="data-stack">
@@ -3595,6 +4136,8 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
     let workspaceHtml = '';
     if (workspaceTab === 'quiz') {
       workspaceHtml = quizSession ? renderQuizSession() : renderQuizLobby();
+    } else if (workspaceTab === 'vocab') {
+      workspaceHtml = renderVocabBook();
     } else if (workspaceTab === 'shop') {
       workspaceHtml = renderShop();
     } else if (workspaceTab === 'clinic') {
@@ -3614,6 +4157,10 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
           <div class="workspace-column ${activeTab === 'room' ? 'mobile-hidden' : ''}">
             <nav class="desktop-tabs" aria-label="主功能分頁">
               <button type="button" class="tab-btn ${workspaceTab === 'quiz' ? 'active' : ''}" data-action="go-tab" data-tab="quiz">📖 測驗特訓</button>
+              <button type="button" class="tab-btn ${workspaceTab === 'vocab' ? 'active' : ''}" data-action="go-tab" data-tab="vocab">
+                ⭐ 單字本
+                ${state.savedVocab.length > 0 ? `<span class="tab-badge" style="background:var(--accent-gold-dark)">${state.savedVocab.length}</span>` : ''}
+              </button>
               <button type="button" class="tab-btn ${workspaceTab === 'shop' ? 'active' : ''}" data-action="go-tab" data-tab="shop">🛍️ 商店</button>
               <button type="button" class="tab-btn ${workspaceTab === 'clinic' ? 'active' : ''}" data-action="go-tab" data-tab="clinic">
                 🩹 錯題本
@@ -3628,6 +4175,10 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
         <nav class="mobile-bottom-nav" aria-label="行動版底部導覽">
           <button type="button" class="mobile-nav-btn ${activeTab === 'room' ? 'active' : ''}" data-action="go-tab" data-tab="room"><span>🏠</span><span>小屋</span></button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'quiz' ? 'active' : ''}" data-action="go-tab" data-tab="quiz"><span>📖</span><span>測驗</span></button>
+          <button type="button" class="mobile-nav-btn ${activeTab === 'vocab' ? 'active' : ''}" data-action="go-tab" data-tab="vocab">
+            <span>⭐</span><span>單字</span>
+            ${state.savedVocab.length > 0 ? `<span class="mobile-nav-badge" style="background:var(--accent-gold-dark)">${state.savedVocab.length}</span>` : ''}
+          </button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'shop' ? 'active' : ''}" data-action="go-tab" data-tab="shop"><span>🛍️</span><span>商店</span></button>
           <button type="button" class="mobile-nav-btn ${activeTab === 'clinic' ? 'active' : ''}" data-action="go-tab" data-tab="clinic">
             <span>🩹</span><span>錯題</span>
@@ -3648,6 +4199,14 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
       if (btn) btn.disabled = !importText.trim();
     } else if (e.target.id === 'sync-code-input') {
       syncCodeInput = e.target.value;
+    } else if (e.target.id === 'vocab-search-input') {
+      vocabSearchQuery = e.target.value;
+      const box = document.getElementById('vocab-list-container');
+      if (box) box.innerHTML = renderVocabListHtml();
+    } else if (e.target.id === 'vocab-add-en') {
+      vocabAddEn = e.target.value;
+    } else if (e.target.id === 'vocab-add-zh') {
+      vocabAddZh = e.target.value;
     }
   });
 
@@ -3655,6 +4214,10 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
     if (e.target.id === 'sync-code-input' && e.key === 'Enter') {
       e.preventDefault();
       connectSyncCodeFlow();
+    } else if ((e.target.id === 'vocab-add-en' || e.target.id === 'vocab-add-zh') && e.key === 'Enter') {
+      e.preventDefault();
+      const addBtn = document.querySelector('[data-action="add-manual-vocab"]');
+      if (addBtn) addBtn.click();
     }
   });
 
@@ -3889,6 +4452,7 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
           };
           if (slot) slot.innerHTML = renderLookupCardHtml(quizSession.activeLookup);
           fetchOnlineTranslation(cleanTerm).then((online) => {
+            if (online) updateSavedVocabMeaning(cleanTerm, online);
             if (!quizSession || !quizSession.activeLookup || quizSession.activeLookup.tokenIndex !== tokIdx) return;
             quizSession.activeLookup.meaning = online || '離線詞典未收錄此詞，請先作答後查看完整解析與翻譯。';
             const slotNow = document.getElementById('word-lookup-slot');
@@ -3921,12 +4485,250 @@ window.__TOEIC_DICT__ = {"phrases":{"a number of":"許多（接複數動詞）",
         if (slot) slot.innerHTML = renderLookupCardHtml(quizSession.activeLookup);
         if (!meaning) {
           fetchOnlineTranslation(ansText).then((online) => {
+            if (online) updateSavedVocabMeaning(ansText, online);
             if (!quizSession || !quizSession.activeLookup || quizSession.activeLookup.tokenIndex !== 'blank') return;
             quizSession.activeLookup.meaning = online || '請參考下方解析說明。';
             const slotNow = document.getElementById('word-lookup-slot');
             if (slotNow) slotNow.innerHTML = renderLookupCardHtml(quizSession.activeLookup);
           });
         }
+        break;
+      }
+      case 'lookup-option': {
+        if (!quizSession || !quizSession.isAnswered) break;
+        const q = quizSession.questions[quizSession.index];
+        const optIdx = Number(target.dataset.idx);
+        const optText = q && q.options ? String(q.options[optIdx] || '').trim() : '';
+        if (!optText) break;
+        const lower = optText.toLowerCase();
+        const isPhrase = optText.includes(' ');
+        const extra = parseKeyVocabEntries(q.keyVocab);
+        const meaning = isPhrase
+          ? (extra.phrases.get(lower)?.meaning || DICT_PHRASES[lower] || lookupWordMeaning(lower, extra.words))
+          : lookupWordMeaning(lower, extra.words);
+
+        document.querySelectorAll('.q-token.is-active').forEach((el) => el.classList.remove('is-active'));
+        const slotKey = `opt_${optIdx}`;
+        quizSession.activeLookup = {
+          tokenIndex: slotKey,
+          text: optText,
+          meaning: meaning || '查詢線上翻譯中...',
+          isPhrase,
+        };
+        const slot = document.getElementById('word-lookup-slot');
+        if (slot) slot.innerHTML = renderLookupCardHtml(quizSession.activeLookup);
+        if (!meaning) {
+          fetchOnlineTranslation(optText).then((online) => {
+            if (online) updateSavedVocabMeaning(optText, online);
+            if (!quizSession || !quizSession.activeLookup || quizSession.activeLookup.tokenIndex !== slotKey) return;
+            quizSession.activeLookup.meaning = online || '離線詞典未收錄此詞，請參考下方解析說明。';
+            const slotNow = document.getElementById('word-lookup-slot');
+            if (slotNow) slotNow.innerHTML = renderLookupCardHtml(quizSession.activeLookup);
+          });
+        }
+        break;
+      }
+      case 'toggle-save-lookup': {
+        if (!quizSession || !quizSession.activeLookup) break;
+        const ctx = getCurrentQuestionContext();
+        toggleSaveVocab({
+          word: quizSession.activeLookup.text,
+          meaning: quizSession.activeLookup.meaning,
+          isPhrase: quizSession.activeLookup.isPhrase,
+          exampleEn: ctx.exampleEn,
+          exampleZh: ctx.exampleZh,
+        });
+        break;
+      }
+      case 'toggle-save-keyvocab': {
+        const term = target.dataset.term || '';
+        const meaning = target.dataset.meaning || '';
+        const isPhrase = target.dataset.isPhrase === '1';
+        const ctx = getCurrentQuestionContext();
+        toggleSaveVocab({
+          word: term,
+          meaning,
+          isPhrase,
+          exampleEn: ctx.exampleEn,
+          exampleZh: ctx.exampleZh,
+        });
+        break;
+      }
+      case 'set-vocab-filter': {
+        vocabFilter = target.dataset.filter || 'all';
+        render();
+        break;
+      }
+      case 'toggle-vocab-mask': {
+        vocabHideMeaning = !vocabHideMeaning;
+        vocabRevealedIds.clear();
+        render();
+        break;
+      }
+      case 'reveal-vocab-item': {
+        const id = target.dataset.id;
+        if (id) {
+          vocabRevealedIds.add(id);
+          render();
+        }
+        break;
+      }
+      case 'toggle-vocab-add-form': {
+        vocabShowAddForm = !vocabShowAddForm;
+        render();
+        break;
+      }
+      case 'add-manual-vocab': {
+        const word = String(vocabAddEn || '').trim();
+        let meaning = String(vocabAddZh || '').trim();
+        if (!word) {
+          showToast('請輸入要新增的英文單字或片語');
+          break;
+        }
+        const id = normalizeVocabId(word);
+        if (state.savedVocab.some((v) => v.id === id)) {
+          showToast(`「${word}」已經在單字本中囉！`);
+          break;
+        }
+        if (!meaning) {
+          const lower = word.toLowerCase();
+          meaning = lower.includes(' ')
+            ? (DICT_PHRASES[lower] || lookupWordMeaning(lower) || '')
+            : (lookupWordMeaning(lower) || '');
+          if (!meaning) {
+            meaning = (await fetchOnlineTranslation(word)) || '（尚待補充中文解釋）';
+          }
+        }
+        vocabAddEn = '';
+        vocabAddZh = '';
+        vocabShowAddForm = false;
+        toggleSaveVocab({
+          word,
+          meaning,
+          isPhrase: word.includes(' '),
+        });
+        break;
+      }
+      case 'speak-vocab': {
+        const entry = state.savedVocab.find((v) => v.id === target.dataset.id);
+        if (entry) speakEnglish(entry.word);
+        break;
+      }
+      case 'speak-vocab-example': {
+        const entry = state.savedVocab.find((v) => v.id === target.dataset.id);
+        if (entry && entry.exampleEn) speakEnglish(entry.exampleEn);
+        break;
+      }
+      case 'toggle-vocab-mastered': {
+        const id = target.dataset.id;
+        let nowMastered = false;
+        const next = state.savedVocab.map((v) => {
+          if (v.id === id) {
+            nowMastered = !v.mastered;
+            return { ...v, mastered: nowMastered, lastReviewedAt: Date.now() };
+          }
+          return v;
+        });
+        commitState({ ...state, savedVocab: next, updatedAt: Date.now() });
+        showToast(nowMastered ? '✅ 已標記為熟記！' : '↩ 已設回待複習');
+        break;
+      }
+      case 'delete-vocab': {
+        const id = target.dataset.id;
+        const targetEntry = state.savedVocab.find((v) => v.id === id);
+        commitState({
+          ...state,
+          savedVocab: state.savedVocab.filter((v) => v.id !== id),
+          updatedAt: Date.now(),
+        });
+        if (targetEntry) showToast(`已從單字本移除「${targetEntry.word}」`);
+        break;
+      }
+      case 'start-vocab-review': {
+        if (state.savedVocab.length === 0) {
+          showToast('單字本目前還沒有單字喔！');
+          break;
+        }
+        const unmastered = state.savedVocab.filter((v) => !v.mastered);
+        const pool = unmastered.length > 0 ? unmastered : state.savedVocab;
+        const deck = shuffleArray(pool);
+        vocabReviewSession = {
+          deck,
+          index: 0,
+          flipped: false,
+          knownCount: 0,
+          earnedCoins: 0,
+          earnedXp: 0,
+          finished: false,
+        };
+        activeTab = 'vocab';
+        render();
+        break;
+      }
+      case 'flip-vocab-card': {
+        if (vocabReviewSession) {
+          vocabReviewSession.flipped = true;
+          render();
+        }
+        break;
+      }
+      case 'speak-review-word': {
+        if (vocabReviewSession && vocabReviewSession.deck[vocabReviewSession.index]) {
+          speakEnglish(vocabReviewSession.deck[vocabReviewSession.index].word);
+        }
+        break;
+      }
+      case 'rate-vocab-card': {
+        if (!vocabReviewSession || vocabReviewSession.finished) break;
+        const card = vocabReviewSession.deck[vocabReviewSession.index];
+        const isKnown = target.dataset.result === 'known';
+        const now = Date.now();
+
+        const nextVocab = state.savedVocab.map((v) => {
+          if (v.id !== card.id) return v;
+          return {
+            ...v,
+            mastered: isKnown,
+            reviewCount: (v.reviewCount || 0) + 1,
+            lastReviewedAt: now,
+          };
+        });
+
+        let nextState = {
+          ...state,
+          savedVocab: nextVocab,
+          updatedAt: now,
+        };
+
+        if (isKnown) {
+          const coinsGain = 5;
+          const xpGain = 4;
+          const xpRes = applyXpGain(nextState.level, nextState.xp, xpGain);
+          nextState = {
+            ...nextState,
+            coins: nextState.coins + coinsGain,
+            level: xpRes.level,
+            xp: xpRes.xp,
+            mood: Math.min(100, nextState.mood + 2),
+          };
+          vocabReviewSession.knownCount += 1;
+          vocabReviewSession.earnedCoins += coinsGain;
+          vocabReviewSession.earnedXp += xpGain;
+          triggerTransientMood('cheering', 1500);
+        }
+
+        if (vocabReviewSession.index + 1 >= vocabReviewSession.deck.length) {
+          vocabReviewSession.finished = true;
+        } else {
+          vocabReviewSession.index += 1;
+          vocabReviewSession.flipped = false;
+        }
+        commitState(nextState);
+        break;
+      }
+      case 'exit-vocab-review': {
+        vocabReviewSession = null;
+        render();
         break;
       }
       case 'speak-lookup': {
