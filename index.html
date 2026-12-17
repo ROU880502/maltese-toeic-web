@@ -2495,7 +2495,7 @@ window.__TOEIC_EXAMPLES__ = {
       streak: 1,
       lastStudyDate: today,
       lastCareTickAt: Date.now(),
-      updatedAt: Date.now(),
+      updatedAt: 0,
       foodInventory: {
         bone_biscuit: 2,
         goat_milk: 0,
@@ -2568,7 +2568,13 @@ window.__TOEIC_EXAMPLES__ = {
       streak: Math.max(1, Math.round(Number(raw.streak ?? 1) || 1)),
       lastStudyDate: typeof raw.lastStudyDate === 'string' ? raw.lastStudyDate : base.lastStudyDate,
       lastCareTickAt: Number(raw.lastCareTickAt) || Date.now(),
-      updatedAt: Number(raw.updatedAt) || Date.now(),
+      updatedAt:
+        raw.updatedAt !== undefined &&
+        raw.updatedAt !== null &&
+        Number.isFinite(Number(raw.updatedAt)) &&
+        Number(raw.updatedAt) >= 0
+          ? Number(raw.updatedAt)
+          : 0,
       foodInventory: {
         ...base.foodInventory,
         ...(raw.foodInventory && typeof raw.foodInventory === 'object' ? raw.foodInventory : {}),
@@ -2628,10 +2634,39 @@ window.__TOEIC_EXAMPLES__ = {
     }
   }
 
+  function isFreshInitialState(st) {
+    if (!st || typeof st !== 'object') return true;
+    const totalAnswered = Number(st.stats && st.stats.totalAnswered) || 0;
+    if (
+      st.level === 1 &&
+      st.xp === 0 &&
+      st.coins === 80 &&
+      totalAnswered === 0 &&
+      (!st.practicedIds || st.practicedIds.length === 0) &&
+      (!st.savedVocab || st.savedVocab.length === 0) &&
+      (!st.mistakes || st.mistakes.length === 0) &&
+      (!st.ownedToys || st.ownedToys.length === 0) &&
+      (!st.ownedFurniture || st.ownedFurniture.length === 0) &&
+      (!st.customQuestions || st.customQuestions.length === 0)
+    ) {
+      return true;
+    }
+    return (Number(st.updatedAt) || 0) === 0;
+  }
+
   function mergeCloudAndLocalState(localRaw, cloudRaw) {
     const local = normalizeState(localRaw);
     const cloud = normalizeState(cloudRaw);
-    const primary = (cloud.updatedAt || 0) >= (local.updatedAt || 0) ? cloud : local;
+    const localFresh = isFreshInitialState(local);
+    const cloudFresh = isFreshInitialState(cloud);
+    let primary;
+    if (localFresh && !cloudFresh) {
+      primary = cloud;
+    } else if (cloudFresh && !localFresh) {
+      primary = local;
+    } else {
+      primary = (cloud.updatedAt || 0) >= (local.updatedAt || 0) ? cloud : local;
+    }
     const customMap = new Map();
     [...local.customQuestions, ...cloud.customQuestions].forEach((q) => {
       if (q && q.id) customMap.set(q.id, q);
@@ -2661,10 +2696,17 @@ window.__TOEIC_EXAMPLES__ = {
       ownedToys: Array.from(new Set([...local.ownedToys, ...cloud.ownedToys])),
       ownedFurniture: Array.from(new Set([...local.ownedFurniture, ...cloud.ownedFurniture])),
       placedFurniture: Array.from(new Set([...local.placedFurniture, ...cloud.placedFurniture])),
+      equippedAccessories: Array.from(new Set([...local.equippedAccessories, ...cloud.equippedAccessories])),
       practicedIds: Array.from(new Set([...local.practicedIds, ...cloud.practicedIds])),
       customQuestions: Array.from(customMap.values()),
       savedVocab: Array.from(vocabMap.values()),
-      updatedAt: Math.max(local.updatedAt || 0, cloud.updatedAt || 0, Date.now()),
+      stats: {
+        totalAnswered: Math.max(Number(local.stats.totalAnswered) || 0, Number(cloud.stats.totalAnswered) || 0),
+        totalCorrect: Math.max(Number(local.stats.totalCorrect) || 0, Number(cloud.stats.totalCorrect) || 0),
+        bestCombo: Math.max(Number(local.stats.bestCombo) || 0, Number(cloud.stats.bestCombo) || 0),
+        healedCount: Math.max(Number(local.stats.healedCount) || 0, Number(cloud.stats.healedCount) || 0),
+      },
+      updatedAt: localFresh && cloudFresh ? 0 : Math.max(local.updatedAt || 0, cloud.updatedAt || 0),
     });
   }
 
@@ -3715,11 +3757,14 @@ window.__TOEIC_EXAMPLES__ = {
       const ref = fbDb.collection(USERS_COLLECTION).doc(syncDocId);
       const snap = await ref.get();
       if (snap.exists) {
+        const localWasFresh = isFreshInitialState(state);
         const merged = mergeCloudAndLocalState(state, snap.data());
         const repaired = repairLegacyVocabExamples(merged);
         const finalMerged = repaired.changed ? { ...repaired.nextState, updatedAt: Date.now() } : repaired.nextState;
         commitState(finalMerged, { skipCloud: true });
-        await saveCloudNow(finalMerged);
+        if (!localWasFresh || repaired.changed) {
+          await saveCloudNow(finalMerged);
+        }
         if (!silent) showToast('已與雲端同步最新進度與自訂題庫！');
       } else {
         await saveCloudNow(state);
@@ -5585,14 +5630,12 @@ window.__TOEIC_EXAMPLES__ = {
         break;
       }
       case 'copy-url': {
-        if (window.location.protocol === 'file:') {
-          showToast('目前為本機檔案模式，請將 deploy 資料夾或壓縮檔上傳至網頁空間取得永久網址即可分享給手機／平板！');
-          break;
-        }
-        const url = window.location.href;
+        const url = window.location.protocol === 'file:'
+          ? 'https://rou880502.github.io/maltese-toeic-web/'
+          : window.location.href;
         try {
           await navigator.clipboard.writeText(url);
-          showToast('已複製網址！可直接貼到手機或平板瀏覽器開啟');
+          showToast('已複製網頁版網址！可直接貼到手機或平板瀏覽器開啟');
         } catch (err) {
           const ta = document.createElement('textarea');
           ta.value = url;
@@ -5602,7 +5645,7 @@ window.__TOEIC_EXAMPLES__ = {
           ta.select();
           document.execCommand('copy');
           document.body.removeChild(ta);
-          showToast('已複製網址！可直接貼到手機或平板瀏覽器開啟');
+          showToast('已複製網頁版網址！可直接貼到手機或平板瀏覽器開啟');
         }
         break;
       }
